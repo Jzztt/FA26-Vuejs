@@ -1,0 +1,10 @@
+{
+  "students": [],
+  "books": [
+    {
+      "title": "OOP",
+      "author": "Hien",
+      "id": 1
+    }
+  ]
+}
