@@ -41,6 +41,11 @@
             >
               Delete
             </button>
+            <router-link
+              class="text-white bg-blue-500 py-2 px-4 rounded"
+              :to="`/book-update/${book.id}`"
+              >Update</router-link
+            >
           </td>
         </tr>
       </tbody>

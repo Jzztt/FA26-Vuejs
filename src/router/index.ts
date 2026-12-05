@@ -1,4 +1,5 @@
 import Bookdetail from '@/components/Bookdetail.vue'
+import BookUpdate from '@/components/BookUpdate.vue'
 import ConditionalRendering from '@/components/ConditionalRendering.vue'
 import DataBinding from '@/components/DataBinding.vue'
 import EventHandling from '@/components/EventHandling.vue'
@@ -17,6 +18,7 @@ const routes = [
   { path: '/event-handling', component: EventHandling },
   { path: '/form-binding', component: FormBinding },
   { path: '/book-detail/:id', component: Bookdetail },
+  { path: '/book-update/:id', component: BookUpdate }
 
 ]
 
