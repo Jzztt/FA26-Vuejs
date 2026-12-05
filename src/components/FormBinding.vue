@@ -32,7 +32,6 @@
           <td>
             <router-link :to="`/book-detail/${book.id}`">Detail</router-link>
           </td>
-
         </tr>
       </tbody>
     </table>
