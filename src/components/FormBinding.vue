@@ -30,7 +30,17 @@
           <td>{{ book.title }}</td>
           <td>{{ book.author }}</td>
           <td>
-            <router-link :to="`/book-detail/${book.id}`">Detail</router-link>
+            <router-link
+              class="text-white bg-green-500 py-2 px-4 rounded"
+              :to="`/book-detail/${book.id}`"
+              >Detail</router-link
+            >
+            <button
+              class="text-white bg-red-500 py-2 px-4 rounded"
+              @click="deleteBook(book.id)"
+            >
+              Delete
+            </button>
           </td>
         </tr>
       </tbody>
@@ -49,16 +59,29 @@ const book = reactive({
 const handleCreateBook = async () => {
   try {
     const { data } = await axios.post("http://localhost:3000/books", book);
-    return data;
+    fetchBooks();
   } catch (error) {
     console.log(error);
   }
 };
 const books = ref();
 
-onMounted(async () => {
+const fetchBooks = async () => {
   const { data } = await axios.get("http://localhost:3000/books");
   books.value = data;
+};
+
+const deleteBook = async (id) => {
+  try {
+    await axios.delete("http://localhost:3000/books/" + id);
+    fetchBooks();
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+onMounted(() => {
+  fetchBooks();
 });
 </script>
 
